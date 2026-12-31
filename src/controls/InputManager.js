@@ -22,7 +22,7 @@ export class InputManager {
       b.onpointerdown = e => { b.setPointerCapture(e.pointerId); this.held[k] = this.pressed[k] = true; };
       b.onpointerup = b.onpointercancel = () => { this.held[k] = false; };
     }
-    const map = { KeyE: 'use', KeyC: 'cam', Space: 'a', ShiftLeft: 'b' };
+    const map = { KeyE: 'use', KeyC: 'cam', Space: 'a', ShiftLeft: 'b', KeyF: 'horn', KeyQ: 'wpn' };
     addEventListener('keydown', e => { this.keys[e.code] = true; const k = map[e.code]; if (k) { this.held[k] = true; if (!e.repeat) this.pressed[k] = true; } });
     addEventListener('keyup', e => { this.keys[e.code] = false; if (map[e.code]) this.held[map[e.code]] = false; });
     addEventListener('blur', () => { this.keys = {}; this.held = {}; });

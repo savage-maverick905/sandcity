@@ -8,6 +8,7 @@ function rng(x, z) {
 }
 export class ChunkManager {
   chunks = new Map(); queue = []; radius = 1;
+  lights = { x: new THREE.MeshBasicMaterial(), z: new THREE.MeshBasicMaterial() };
   solid = new THREE.MeshLambertMaterial({ vertexColors: true });
   glow = new THREE.MeshBasicMaterial({ vertexColors: true });
   constructor(scene) { this.scene = scene; }
@@ -56,7 +57,9 @@ export class ChunkManager {
         lit.box(5, .6, .15, pick(['#ff5d8f', '#48e0d0', '#ffb347']), x, 3.2, z + e);
       }
     }
-    const group = new THREE.Group(); group.add(b.mesh(this.solid), lit.mesh(this.glow)); this.scene.add(group);
+    b.cyl(.1, .1, 4, '#242a33', X + 14.6, 2, Z + 14.6);
+    const sx = new Batch().box(.2, .5, .5, '#fff', X + 14.4, 4.2, Z + 14.6).mesh(this.lights.x), sz = new Batch().box(.5, .5, .2, '#fff', X + 14.6, 4.2, Z + 14.4).mesh(this.lights.z);
+    const group = new THREE.Group(); group.add(b.mesh(this.solid), lit.mesh(this.glow), sx, sz); this.scene.add(group);
     this.chunks.set(cx + ',' + cz, { x: cx, z: cz, group, solids });
   }
   // Pushes a circle out of nearby solids. Returns true on contact.

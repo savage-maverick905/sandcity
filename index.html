@@ -2,9 +2,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Sandcity</title><link rel="stylesheet" href="./src/style.css"></head><body>
 <canvas id="game"></canvas>
+<pre id="err" style="position:fixed;z-index:9;top:40%;left:8px;right:8px;white-space:pre-wrap;color:#ff9a9a;pointer-events:none"></pre>
+<script>addEventListener('error', e => err.textContent = e.message + ' ' + (e.filename || '') + ':' + e.lineno); addEventListener('unhandledrejection', e => err.textContent = e.reason);</script>
 <div id="info"><b id="speed"></b><span id="status"></span></div>
+<div id="aim" hidden style="position:fixed;left:calc(50% - 5px);top:38%;width:10px;height:10px;border:2px solid #fff4dc;border-radius:50%;pointer-events:none"></div>
 <div id="stick"><i></i></div>
-<div id="btns"><button data-k="use">Enter</button><button data-k="cam">Camera</button><button data-k="a">Jump</button><button data-k="b">Run</button></div>
+<div id="btns"><button data-k="use">Enter</button><button data-k="cam">Camera</button><button data-k="a">Jump</button><button data-k="b">Run</button><button data-k="horn">Horn</button><button data-k="wpn">Weapon</button></div>
 <button id="gear">Settings</button>
-<div id="menu" hidden><h2>Settings</h2><label>Graphics <select id="quality"><option value="0">Low</option><option value="1">Medium</option><option value="2">High</option></select></label><label>Frame limit <select id="cap"><option>30</option><option>60</option></select></label><button id="close">Resume</button></div>
+<div id="menu" hidden><h2>Settings</h2><label>Graphics <select id="quality"><option value="0">Low</option><option value="1">Medium</option><option value="2">High</option></select></label><label>Frame limit <select id="cap"><option>30</option><option>60</option></select></label><label>Sound <input id="volume" type="range" min="0" max="1" step=".1" value=".5"></label><button id="new">New game</button> <button id="close">Resume</button></div>
 <script type="module" src="./src/main.js"></script></body></html>
